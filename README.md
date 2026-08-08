@@ -18,6 +18,12 @@ La solucion del Problema 1 se encuentra en la branch:
 git switch problema-1
 ```
 
+## Video de demostracion
+
+El video de demostracion del laboratorio se encuentra en:
+
+https://youtu.be/u9bNmCZwSGs
+
 ## Problema 2
 
 El Problema 2 debe trabajarse en su branch correspondiente:

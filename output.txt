@@ -1,0 +1,739 @@
+======================================================================
+EXPRESION 1
+Infix: (a*|b*)+
+
+Tokens: [(, a, *, |, b, *, ), +]
+Tokens con concatenacion explicita: [(, a, *, |, b, *, ), +]
+Postfix: a * b * | +
+
+PASOS DE SHUNTING YARD
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: a
+Pila antes: [(]
+Salida antes: []
+Accion: Se envia 'a' a la salida.
+Pila despues: [(]
+Salida despues: [a]
+
+Paso 3
+Token: *
+Pila antes: [(]
+Salida antes: [a]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: [(]
+Salida despues: [a, *]
+
+Paso 4
+Token: |
+Pila antes: [(]
+Salida antes: [a, *]
+Accion: Se procesa '|' segun precedencia.
+Pila despues: [(, |]
+Salida despues: [a, *]
+
+Paso 5
+Token: b
+Pila antes: [(, |]
+Salida antes: [a, *]
+Accion: Se envia 'b' a la salida.
+Pila despues: [(, |]
+Salida despues: [a, *, b]
+
+Paso 6
+Token: *
+Pila antes: [(, |]
+Salida antes: [a, *, b]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: [(, |]
+Salida despues: [a, *, b, *]
+
+Paso 7
+Token: )
+Pila antes: [(, |]
+Salida antes: [a, *, b, *]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [a, *, b, *, |]
+
+Paso 8
+Token: +
+Pila antes: []
+Salida antes: [a, *, b, *, |]
+Accion: Se envia operador postfix '+' a la salida.
+Pila despues: []
+Salida despues: [a, *, b, *, |, +]
+
+PASOS DE CONSTRUCCION DEL ARBOL
+Paso 1
+Token: a
+Pila antes: []
+Accion: Se crea hoja para el simbolo 'a'.
+Pila despues: [a]
+
+Paso 2
+Token: *
+Pila antes: [a]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [*]
+
+Paso 3
+Token: b
+Pila antes: [*]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [*, b]
+
+Paso 4
+Token: *
+Pila antes: [*, b]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [*, *]
+
+Paso 5
+Token: |
+Pila antes: [*, *]
+Accion: Se crea nodo binario '|' con dos operandos.
+Pila despues: [|]
+
+Paso 6
+Token: +
+Pila antes: [|]
+Accion: Se crea nodo unario '+' con el operando anterior.
+Pila despues: [+]
+
+ARBOL SINTACTICO SIMPLIFICADO
+Simplificaciones aplicadas: A+ = A CONCAT A* y A? = (A | epsilon).
+└── CONCAT
+    ├── |
+    │   ├── *
+    │   │   └── a
+    │   └── *
+    │       └── b
+    └── *
+        └── |
+            ├── *
+            │   └── a
+            └── *
+                └── b
+
+RESULTADO: ARBOL SINTACTICO GENERADO
+======================================================================
+
+======================================================================
+EXPRESION 2
+Infix: ((ε|a)|b*)*
+
+Tokens: [(, (, ε, |, a, ), |, b, *, ), *]
+Tokens con concatenacion explicita: [(, (, ε, |, a, ), |, b, *, ), *]
+Postfix: ε a | b * | *
+
+PASOS DE SHUNTING YARD
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: (
+Pila antes: [(]
+Salida antes: []
+Accion: Se inserta '(' en la pila.
+Pila despues: [(, (]
+Salida despues: []
+
+Paso 3
+Token: ε
+Pila antes: [(, (]
+Salida antes: []
+Accion: Se envia 'ε' a la salida.
+Pila despues: [(, (]
+Salida despues: [ε]
+
+Paso 4
+Token: |
+Pila antes: [(, (]
+Salida antes: [ε]
+Accion: Se procesa '|' segun precedencia.
+Pila despues: [(, (, |]
+Salida despues: [ε]
+
+Paso 5
+Token: a
+Pila antes: [(, (, |]
+Salida antes: [ε]
+Accion: Se envia 'a' a la salida.
+Pila despues: [(, (, |]
+Salida despues: [ε, a]
+
+Paso 6
+Token: )
+Pila antes: [(, (, |]
+Salida antes: [ε, a]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(]
+Salida despues: [ε, a, |]
+
+Paso 7
+Token: |
+Pila antes: [(]
+Salida antes: [ε, a, |]
+Accion: Se procesa '|' segun precedencia.
+Pila despues: [(, |]
+Salida despues: [ε, a, |]
+
+Paso 8
+Token: b
+Pila antes: [(, |]
+Salida antes: [ε, a, |]
+Accion: Se envia 'b' a la salida.
+Pila despues: [(, |]
+Salida despues: [ε, a, |, b]
+
+Paso 9
+Token: *
+Pila antes: [(, |]
+Salida antes: [ε, a, |, b]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: [(, |]
+Salida despues: [ε, a, |, b, *]
+
+Paso 10
+Token: )
+Pila antes: [(, |]
+Salida antes: [ε, a, |, b, *]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [ε, a, |, b, *, |]
+
+Paso 11
+Token: *
+Pila antes: []
+Salida antes: [ε, a, |, b, *, |]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: []
+Salida despues: [ε, a, |, b, *, |, *]
+
+PASOS DE CONSTRUCCION DEL ARBOL
+Paso 1
+Token: ε
+Pila antes: []
+Accion: Se crea hoja para el simbolo 'ε'.
+Pila despues: [ε]
+
+Paso 2
+Token: a
+Pila antes: [ε]
+Accion: Se crea hoja para el simbolo 'a'.
+Pila despues: [ε, a]
+
+Paso 3
+Token: |
+Pila antes: [ε, a]
+Accion: Se crea nodo binario '|' con dos operandos.
+Pila despues: [|]
+
+Paso 4
+Token: b
+Pila antes: [|]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [|, b]
+
+Paso 5
+Token: *
+Pila antes: [|, b]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [|, *]
+
+Paso 6
+Token: |
+Pila antes: [|, *]
+Accion: Se crea nodo binario '|' con dos operandos.
+Pila despues: [|]
+
+Paso 7
+Token: *
+Pila antes: [|]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [*]
+
+ARBOL SINTACTICO SIMPLIFICADO
+Simplificaciones aplicadas: A+ = A CONCAT A* y A? = (A | epsilon).
+└── *
+    └── |
+        ├── |
+        │   ├── ε
+        │   └── a
+        └── *
+            └── b
+
+RESULTADO: ARBOL SINTACTICO GENERADO
+======================================================================
+
+======================================================================
+EXPRESION 3
+Infix: (a|b)*abb(a|b)*
+
+Tokens: [(, a, |, b, ), *, a, b, b, (, a, |, b, ), *]
+Tokens con concatenacion explicita: [(, a, |, b, ), *, CONCAT, a, CONCAT, b, CONCAT, b, CONCAT, (, a, |, b, ), *]
+Postfix: a b | * a CONCAT b CONCAT b CONCAT a b | * CONCAT
+
+PASOS DE SHUNTING YARD
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: a
+Pila antes: [(]
+Salida antes: []
+Accion: Se envia 'a' a la salida.
+Pila despues: [(]
+Salida despues: [a]
+
+Paso 3
+Token: |
+Pila antes: [(]
+Salida antes: [a]
+Accion: Se procesa '|' segun precedencia.
+Pila despues: [(, |]
+Salida despues: [a]
+
+Paso 4
+Token: b
+Pila antes: [(, |]
+Salida antes: [a]
+Accion: Se envia 'b' a la salida.
+Pila despues: [(, |]
+Salida despues: [a, b]
+
+Paso 5
+Token: )
+Pila antes: [(, |]
+Salida antes: [a, b]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [a, b, |]
+
+Paso 6
+Token: *
+Pila antes: []
+Salida antes: [a, b, |]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: []
+Salida despues: [a, b, |, *]
+
+Paso 7
+Token: CONCAT
+Pila antes: []
+Salida antes: [a, b, |, *]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *]
+
+Paso 8
+Token: a
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *]
+Accion: Se envia 'a' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a]
+
+Paso 9
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT]
+
+Paso 10
+Token: b
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT]
+Accion: Se envia 'b' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b]
+
+Paso 11
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT]
+
+Paso 12
+Token: b
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT]
+Accion: Se envia 'b' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b]
+
+Paso 13
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT]
+
+Paso 14
+Token: (
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT]
+Accion: Se inserta '(' en la pila.
+Pila despues: [CONCAT, (]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT]
+
+Paso 15
+Token: a
+Pila antes: [CONCAT, (]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT]
+Accion: Se envia 'a' a la salida.
+Pila despues: [CONCAT, (]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a]
+
+Paso 16
+Token: |
+Pila antes: [CONCAT, (]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a]
+Accion: Se procesa '|' segun precedencia.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a]
+
+Paso 17
+Token: b
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a]
+Accion: Se envia 'b' a la salida.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b]
+
+Paso 18
+Token: )
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b, |]
+
+Paso 19
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b, |]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b, |, *]
+
+Paso 20
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b, |, *]
+Accion: Se desapila 'CONCAT' al finalizar.
+Pila despues: []
+Salida despues: [a, b, |, *, a, CONCAT, b, CONCAT, b, CONCAT, a, b, |, *, CONCAT]
+
+PASOS DE CONSTRUCCION DEL ARBOL
+Paso 1
+Token: a
+Pila antes: []
+Accion: Se crea hoja para el simbolo 'a'.
+Pila despues: [a]
+
+Paso 2
+Token: b
+Pila antes: [a]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [a, b]
+
+Paso 3
+Token: |
+Pila antes: [a, b]
+Accion: Se crea nodo binario '|' con dos operandos.
+Pila despues: [|]
+
+Paso 4
+Token: *
+Pila antes: [|]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [*]
+
+Paso 5
+Token: a
+Pila antes: [*]
+Accion: Se crea hoja para el simbolo 'a'.
+Pila despues: [*, a]
+
+Paso 6
+Token: CONCAT
+Pila antes: [*, a]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+Paso 7
+Token: b
+Pila antes: [CONCAT]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [CONCAT, b]
+
+Paso 8
+Token: CONCAT
+Pila antes: [CONCAT, b]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+Paso 9
+Token: b
+Pila antes: [CONCAT]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [CONCAT, b]
+
+Paso 10
+Token: CONCAT
+Pila antes: [CONCAT, b]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+Paso 11
+Token: a
+Pila antes: [CONCAT]
+Accion: Se crea hoja para el simbolo 'a'.
+Pila despues: [CONCAT, a]
+
+Paso 12
+Token: b
+Pila antes: [CONCAT, a]
+Accion: Se crea hoja para el simbolo 'b'.
+Pila despues: [CONCAT, a, b]
+
+Paso 13
+Token: |
+Pila antes: [CONCAT, a, b]
+Accion: Se crea nodo binario '|' con dos operandos.
+Pila despues: [CONCAT, |]
+
+Paso 14
+Token: *
+Pila antes: [CONCAT, |]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [CONCAT, *]
+
+Paso 15
+Token: CONCAT
+Pila antes: [CONCAT, *]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+ARBOL SINTACTICO SIMPLIFICADO
+Simplificaciones aplicadas: A+ = A CONCAT A* y A? = (A | epsilon).
+└── CONCAT
+    ├── CONCAT
+    │   ├── CONCAT
+    │   │   ├── CONCAT
+    │   │   │   ├── *
+    │   │   │   │   └── |
+    │   │   │   │       ├── a
+    │   │   │   │       └── b
+    │   │   │   └── a
+    │   │   └── b
+    │   └── b
+    └── *
+        └── |
+            ├── a
+            └── b
+
+RESULTADO: ARBOL SINTACTICO GENERADO
+======================================================================
+
+======================================================================
+EXPRESION 4
+Infix: 0?(1?)?0*
+
+Tokens: [0, ?, (, 1, ?, ), ?, 0, *]
+Tokens con concatenacion explicita: [0, ?, CONCAT, (, 1, ?, ), ?, CONCAT, 0, *]
+Postfix: 0 ? 1 ? ? CONCAT 0 * CONCAT
+
+PASOS DE SHUNTING YARD
+Paso 1
+Token: 0
+Pila antes: []
+Salida antes: []
+Accion: Se envia '0' a la salida.
+Pila despues: []
+Salida despues: [0]
+
+Paso 2
+Token: ?
+Pila antes: []
+Salida antes: [0]
+Accion: Se envia operador postfix '?' a la salida.
+Pila despues: []
+Salida despues: [0, ?]
+
+Paso 3
+Token: CONCAT
+Pila antes: []
+Salida antes: [0, ?]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [0, ?]
+
+Paso 4
+Token: (
+Pila antes: [CONCAT]
+Salida antes: [0, ?]
+Accion: Se inserta '(' en la pila.
+Pila despues: [CONCAT, (]
+Salida despues: [0, ?]
+
+Paso 5
+Token: 1
+Pila antes: [CONCAT, (]
+Salida antes: [0, ?]
+Accion: Se envia '1' a la salida.
+Pila despues: [CONCAT, (]
+Salida despues: [0, ?, 1]
+
+Paso 6
+Token: ?
+Pila antes: [CONCAT, (]
+Salida antes: [0, ?, 1]
+Accion: Se envia operador postfix '?' a la salida.
+Pila despues: [CONCAT, (]
+Salida despues: [0, ?, 1, ?]
+
+Paso 7
+Token: )
+Pila antes: [CONCAT, (]
+Salida antes: [0, ?, 1, ?]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [CONCAT]
+Salida despues: [0, ?, 1, ?]
+
+Paso 8
+Token: ?
+Pila antes: [CONCAT]
+Salida antes: [0, ?, 1, ?]
+Accion: Se envia operador postfix '?' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [0, ?, 1, ?, ?]
+
+Paso 9
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [0, ?, 1, ?, ?]
+Accion: Se procesa 'CONCAT' segun precedencia.
+Pila despues: [CONCAT]
+Salida despues: [0, ?, 1, ?, ?, CONCAT]
+
+Paso 10
+Token: 0
+Pila antes: [CONCAT]
+Salida antes: [0, ?, 1, ?, ?, CONCAT]
+Accion: Se envia '0' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [0, ?, 1, ?, ?, CONCAT, 0]
+
+Paso 11
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [0, ?, 1, ?, ?, CONCAT, 0]
+Accion: Se envia operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [0, ?, 1, ?, ?, CONCAT, 0, *]
+
+Paso 12
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [0, ?, 1, ?, ?, CONCAT, 0, *]
+Accion: Se desapila 'CONCAT' al finalizar.
+Pila despues: []
+Salida despues: [0, ?, 1, ?, ?, CONCAT, 0, *, CONCAT]
+
+PASOS DE CONSTRUCCION DEL ARBOL
+Paso 1
+Token: 0
+Pila antes: []
+Accion: Se crea hoja para el simbolo '0'.
+Pila despues: [0]
+
+Paso 2
+Token: ?
+Pila antes: [0]
+Accion: Se crea nodo unario '?' con el operando anterior.
+Pila despues: [?]
+
+Paso 3
+Token: 1
+Pila antes: [?]
+Accion: Se crea hoja para el simbolo '1'.
+Pila despues: [?, 1]
+
+Paso 4
+Token: ?
+Pila antes: [?, 1]
+Accion: Se crea nodo unario '?' con el operando anterior.
+Pila despues: [?, ?]
+
+Paso 5
+Token: ?
+Pila antes: [?, ?]
+Accion: Se crea nodo unario '?' con el operando anterior.
+Pila despues: [?, ?]
+
+Paso 6
+Token: CONCAT
+Pila antes: [?, ?]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+Paso 7
+Token: 0
+Pila antes: [CONCAT]
+Accion: Se crea hoja para el simbolo '0'.
+Pila despues: [CONCAT, 0]
+
+Paso 8
+Token: *
+Pila antes: [CONCAT, 0]
+Accion: Se crea nodo unario '*' con el operando anterior.
+Pila despues: [CONCAT, *]
+
+Paso 9
+Token: CONCAT
+Pila antes: [CONCAT, *]
+Accion: Se crea nodo binario 'CONCAT' con dos operandos.
+Pila despues: [CONCAT]
+
+ARBOL SINTACTICO SIMPLIFICADO
+Simplificaciones aplicadas: A+ = A CONCAT A* y A? = (A | epsilon).
+└── CONCAT
+    ├── CONCAT
+    │   ├── |
+    │   │   ├── 0
+    │   │   └── ε
+    │   └── |
+    │       ├── |
+    │       │   ├── 1
+    │       │   └── ε
+    │       └── ε
+    └── *
+        └── 0
+
+RESULTADO: ARBOL SINTACTICO GENERADO
+======================================================================
